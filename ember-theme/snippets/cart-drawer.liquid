@@ -1,0 +1,252 @@
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer__overlay" id="cart-overlay"></div>
+  
+  <div class="cart-drawer__content">
+    <div class="cart-drawer__header">
+      <h3>Your Cart (<span class="cart-count-header">{{ cart.item_count }}</span>)</h3>
+      <button class="cart-drawer__close" aria-label="Close cart">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="cart-drawer__items" id="cart-items">
+      {% if cart.item_count > 0 %}
+        {% for item in cart.items %}
+          <div class="cart-item" data-line-item="{{ forloop.index }}">
+            <div class="cart-item__image">
+              {% if item.image %}
+                <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title }}">
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag }}
+              {% endif %}
+            </div>
+            
+            <div class="cart-item__details">
+              <h4 class="cart-item__title">{{ item.product.title }}</h4>
+              <p class="cart-item__variant">{{ item.variant.title }}</p>
+              <div class="cart-item__quantity">
+                <button class="qty-btn minus" data-index="{{ forloop.index }}">-</button>
+                <input type="number" value="{{ item.quantity }}" min="1" data-index="{{ forloop.index }}">
+                <button class="qty-btn plus" data-index="{{ forloop.index }}">+</button>
+              </div>
+              <p class="cart-item__price">{{ item.final_line_price | money }}</p>
+            </div>
+            
+            <button class="cart-item__remove" data-index="{{ forloop.index }}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="cart-empty">
+          <i class="fas fa-shopping-bag"></i>
+          <p>Your cart is empty</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">Continue Shopping</a>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <div class="cart-drawer__footer">
+        <div class="cart-drawer__subtotal">
+          <span>Subtotal:</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p class="cart-drawer__shipping-note">Shipping & taxes calculated at checkout</p>
+        <button class="btn btn-primary btn-block" name="checkout">Proceed to Checkout</button>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .cart-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+    position: relative;
+  }
+
+  .cart-item__image {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+  }
+
+  .cart-item__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .cart-item__details {
+    flex: 1;
+  }
+
+  .cart-item__title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .cart-item__variant {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 10px;
+  }
+
+  .cart-item__quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .qty-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+
+  .qty-btn:hover {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+  }
+
+  .cart-item__quantity input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+  }
+
+  .cart-item__price {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .cart-item__remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: none;
+    color: #999;
+    font-size: 14px;
+  }
+
+  .cart-item__remove:hover {
+    color: #e74c3c;
+  }
+
+  .cart-empty {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .cart-empty i {
+    font-size: 60px;
+    color: #ddd;
+    margin-bottom: 20px;
+  }
+
+  .cart-empty p {
+    font-size: 18px;
+    color: #999;
+    margin-bottom: 20px;
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  .cart-drawer__shipping-note {
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+</style>
+
+<script>
+  class CartDrawer {
+    constructor() {
+      this.drawer = document.getElementById('cart-drawer');
+      this.overlay = document.getElementById('cart-overlay');
+      this.closeBtn = document.querySelector('.cart-drawer__close');
+      
+      this.init();
+    }
+
+    init() {
+      this.bindEvents();
+    }
+
+    bindEvents() {
+      // Open cart
+      document.querySelectorAll('.cart-toggle').forEach(btn => {
+        btn.addEventListener('click', () => this.open());
+      });
+
+      // Close cart
+      if (this.closeBtn) {
+        this.closeBtn.addEventListener('click', () => this.close());
+      }
+
+      if (this.overlay) {
+        this.overlay.addEventListener('click', () => this.close());
+      }
+
+      // Quantity buttons
+      document.querySelectorAll('.qty-btn.minus').forEach(btn => {
+        btn.addEventListener('click', (e) => this.updateQuantity(e.target.dataset.index, -1));
+      });
+
+      document.querySelectorAll('.qty-btn.plus').forEach(btn => {
+        btn.addEventListener('click', (e) => this.updateQuantity(e.target.dataset.index, 1));
+      });
+
+      // Remove items
+      document.querySelectorAll('.cart-item__remove').forEach(btn => {
+        btn.addEventListener('click', (e) => this.removeItem(e.target.dataset.index));
+      });
+    }
+
+    open() {
+      this.drawer.classList.add('open');
+      this.overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    close() {
+      this.drawer.classList.remove('open');
+      this.overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    updateQuantity(index, change) {
+      const input = document.querySelector(`.cart-item__quantity input[data-index="${index}"]`);
+      if (input) {
+        let newValue = parseInt(input.value) + change;
+        if (newValue < 1) newValue = 1;
+        input.value = newValue;
+        // TODO: Update cart via AJAX
+      }
+    }
+
+    removeItem(index) {
+      // TODO: Remove item via AJAX
+      console.log('Remove item:', index);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    new CartDrawer();
+  });
+</script>

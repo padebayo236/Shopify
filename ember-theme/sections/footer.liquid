@@ -1,0 +1,284 @@
+<footer class="footer" id="shopify-section-footer">
+  <div class="footer__top">
+    <div class="container">
+      <div class="footer__grid">
+        <!-- Company Info -->
+        <div class="footer__column">
+          {% if settings.footer_logo != blank %}
+            <img src="{{ settings.footer_logo | image_url: width: 150 }}" 
+                 alt="{{ shop.name }}"
+                 class="footer__logo">
+          {% else %}
+            <h3 class="footer__title">{{ shop.name }}</h3>
+          {% endif %}
+          <p class="footer__description">
+            {{ shop.description | default: 'Premium fashion store offering the latest trends in clothing and accessories.' }}
+          </p>
+          <div class="footer__social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer__column">
+          <h4 class="footer__heading">Quick Links</h4>
+          <ul class="footer__links">
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            <li><a href="{{ routes.collections_url }}">Shop</a></li>
+            <li><a href="/pages/about-us">About Us</a></li>
+            <li><a href="/pages/contact">Contact</a></li>
+            <li><a href="/blogs/news">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer__column">
+          <h4 class="footer__heading">Customer Service</h4>
+          <ul class="footer__links">
+            <li><a href="/pages/shipping-info">Shipping Info</a></li>
+            <li><a href="/pages/returns">Returns & Exchanges</a></li>
+            <li><a href="/pages/size-guide">Size Guide</a></li>
+            <li><a href="/pages/faq">FAQ</a></li>
+            <li><a href="/pages/track-order">Track Order</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer__column">
+          <h4 class="footer__heading">Newsletter</h4>
+          <p class="footer__newsletter-text">Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+          <form class="footer__newsletter-form" action="{{ routes.newsletter_subscribe_url }}" method="post">
+            <input type="email" name="contact[email]" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <div class="footer__payments">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-paypal"></i>
+            <i class="fab fa-cc-amex"></i>
+            <i class="fab fa-apple-pay"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container">
+      <div class="footer__bottom-inner">
+        <p class="footer__copyright">{{ settings.footer_copyright }}</p>
+        <div class="footer__policies">
+          <a href="/pages/privacy-policy">Privacy Policy</a>
+          <a href="/pages/terms-of-service">Terms of Service</a>
+          <a href="/pages/refund-policy">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding-top: 60px;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+
+  .footer__logo {
+    margin-bottom: 20px;
+    max-width: 150px;
+  }
+
+  .footer__title {
+    font-size: 24px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+  }
+
+  .footer__description {
+    color: #999;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .footer__social {
+    display: flex;
+    gap: 15px;
+  }
+
+  .footer__social a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: all 0.3s ease;
+  }
+
+  .footer__social a:hover {
+    background-color: var(--color-accent);
+    transform: translateY(-3px);
+  }
+
+  .footer__heading {
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-accent);
+    display: inline-block;
+  }
+
+  .footer__links {
+    list-style: none;
+  }
+
+  .footer__links li {
+    margin-bottom: 12px;
+  }
+
+  .footer__links a {
+    color: #999;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .footer__links a:hover {
+    color: var(--color-accent);
+    padding-left: 5px;
+  }
+
+  .footer__newsletter-text {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+  }
+
+  .footer__newsletter-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .footer__newsletter-form input {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    background-color: rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 4px;
+    outline: none;
+  }
+
+  .footer__newsletter-form input::placeholder {
+    color: #999;
+  }
+
+  .footer__newsletter-form button {
+    padding: 12px 20px;
+    background-color: var(--color-accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .footer__newsletter-form button:hover {
+    background-color: #fff;
+    color: var(--color-accent);
+  }
+
+  .footer__payments {
+    display: flex;
+    gap: 10px;
+    font-size: 24px;
+    color: #999;
+  }
+
+  .footer__bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 25px 0;
+    margin-top: 40px;
+  }
+
+  .footer__bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer__copyright {
+    color: #999;
+    font-size: 14px;
+  }
+
+  .footer__policies {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer__policies a {
+    color: #999;
+    font-size: 14px;
+    transition: color 0.3s ease;
+  }
+
+  .footer__policies a:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 992px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .footer__bottom-inner {
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
+    }
+
+    .footer__policies {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,74 @@
+<article class="product-card" data-product-id="{{ product.id }}">
+  <div class="product-card__image-wrapper">
+    {% if product.featured_media != blank %}
+      <img src="{{ product.featured_media | image_url: width: 600 }}" 
+           alt="{{ product.featured_media.alt | default: product.title }}"
+           class="product-card__image"
+           loading="lazy">
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__image' }}
+    {% endif %}
+
+    <div class="product-card__badges">
+      {% if product.compare_at_price > product.price %}
+        <span class="product-card__badge">Sale</span>
+      {% elsif product.available == false %}
+        <span class="product-card__badge" style="background-color: #999;">Sold Out</span>
+      {% elsif product.tags contains 'New' %}
+        <span class="product-card__badge" style="background-color: #4CAF50;">New</span>
+      {% endif %}
+    </div>
+
+    <div class="product-card__actions">
+      {% if settings.enable_quick_view %}
+        <button class="product-card__action-btn quick-view-btn" data-product-id="{{ product.id }}">
+          <i class="far fa-eye"></i> Quick View
+        </button>
+      {% else %}
+        <a href="{{ product.url }}" class="product-card__action-btn">View Details</a>
+      {% endif %}
+      
+      {% if settings.enable_ajax_cart %}
+        <form class="product-card__form" method="post" action="/cart/add">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="product-card__action-btn">
+            <i class="fas fa-shopping-bag"></i> Add
+          </button>
+        </form>
+      {% else %}
+        <a href="{{ product.url }}" class="product-card__action-btn">View Details</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="product-card__info">
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    {% if settings.enable_variant_swatch and product.has_only_default_variant == false %}
+      <div class="variant-swatch-wrapper">
+        {% for option in product.options_with_values %}
+          {% if option.name == 'Color' or option.name == 'Colour' %}
+            {% for value in option.values %}
+              <span class="variant-swatch" 
+                    style="background-color: {{ value | handleize }};" 
+                    title="{{ value }}"></span>
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="product-card__price-wrapper">
+      {% if product.compare_at_price > product.price %}
+        <span class="product-card__price--compare">{{ product.compare_at_price | money }}</span>
+      {% endif %}
+      <span class="product-card__price">{{ product.price | money }}</span>
+    </div>
+
+    {% unless product.available %}
+      <p class="product-card__stock" style="color: #e74c3c; font-size: 12px; margin-top: 5px;">Out of Stock</p>
+    {% endunless %}
+  </div>
+</article>

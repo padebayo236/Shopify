@@ -1,0 +1,24 @@
+{
+  "current": {
+    "color_primary": "#1a1a1a",
+    "color_secondary": "#f5f5f5",
+    "color_accent": "#c9a37a",
+    "color_text": "#333333",
+    "color_background": "#ffffff",
+    "enable_sticky_header": true,
+    "header_logo_width": 150,
+    "enable_ajax_cart": true,
+    "enable_sticky_atc": true,
+    "enable_product_zoom": true,
+    "enable_variant_swatch": true,
+    "enable_quick_view": true,
+    "footer_copyright": "© 2024 Ember Theme. All rights reserved."
+  },
+  "presets": {
+    "Default": {
+      "color_primary": "#1a1a1a",
+      "color_secondary": "#f5f5f5",
+      "color_accent": "#c9a37a"
+    }
+  }
+}
