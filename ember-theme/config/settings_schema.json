@@ -1,0 +1,149 @@
+{
+  "name": "Ember",
+  "version": "1.0.0",
+  "documentation_url": "https://example.com/docs",
+  "support_url": "https://example.com/support",
+  "settings_schema": [
+    {
+      "name": "theme_info",
+      "theme_name": "Ember",
+      "theme_version": "1.0.0",
+      "theme_author": "Your Name",
+      "theme_documentation_url": "https://example.com/docs",
+      "theme_support_url": "https://example.com/support"
+    },
+    {
+      "name": "Colors",
+      "settings": [
+        {
+          "type": "color",
+          "id": "color_primary",
+          "label": "Primary Color",
+          "default": "#1a1a1a"
+        },
+        {
+          "type": "color",
+          "id": "color_secondary",
+          "label": "Secondary Color",
+          "default": "#f5f5f5"
+        },
+        {
+          "type": "color",
+          "id": "color_accent",
+          "label": "Accent Color",
+          "default": "#c9a37a"
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text Color",
+          "default": "#333333"
+        },
+        {
+          "type": "color",
+          "id": "color_background",
+          "label": "Background Color",
+          "default": "#ffffff"
+        }
+      ]
+    },
+    {
+      "name": "Typography",
+      "settings": [
+        {
+          "type": "font_picker",
+          "id": "font_heading",
+          "label": "Heading Font",
+          "default": "assistant_n4"
+        },
+        {
+          "type": "font_picker",
+          "id": "font_body",
+          "label": "Body Font",
+          "default": "assistant_n4"
+        }
+      ]
+    },
+    {
+      "name": "Header",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_sticky_header",
+          "label": "Enable Sticky Header",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "header_logo",
+          "label": "Header Logo"
+        },
+        {
+          "type": "range",
+          "id": "header_logo_width",
+          "label": "Logo Width (px)",
+          "min": 50,
+          "max": 300,
+          "step": 10,
+          "default": 150
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_ajax_cart",
+          "label": "Enable Ajax Cart",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_sticky_atc",
+          "label": "Enable Sticky Add to Cart",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "Product Page",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_product_zoom",
+          "label": "Enable Product Zoom",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_variant_swatch",
+          "label": "Enable Variant Color Swatches",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_quick_view",
+          "label": "Enable Quick View",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "Footer",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "footer_logo",
+          "label": "Footer Logo"
+        },
+        {
+          "type": "textarea",
+          "id": "footer_copyright",
+          "label": "Copyright Text",
+          "default": "© 2024 Ember Theme. All rights reserved."
+        }
+      ]
+    }
+  ]
+}

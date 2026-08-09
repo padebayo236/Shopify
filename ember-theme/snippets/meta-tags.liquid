@@ -1,0 +1,188 @@
+{%- comment -%}
+  Meta Tags Snippet for SEO and Social Sharing
+{%- endcomment -%}
+
+{%- liquid
+  assign og_title = page_title | default: shop.name
+  assign og_description = page_description | default: shop.description
+-%}
+
+{%- if template contains 'product' -%}
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="{{ product.title }}">
+  <meta property="og:description" content="{{ product.description | strip_html | truncate: 300 }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {%- if product.featured_media -%}
+    <meta property="og:image" content="https:{{ product.featured_media | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ product.featured_media | image_url: width: 1200 }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+  {%- endif -%}
+  <meta property="product:price:amount" content="{{ product.price | money_without_currency }}">
+  <meta property="product:price:currency" content="{{ shop.currency }}">
+  
+  {%- if product.available -%}
+    <meta property="product:availability" content="in stock">
+  {%- else -%}
+    <meta property="product:availability" content="out of stock">
+  {%- endif -%}
+  
+  {%- if product.vendor -%}
+    <meta property="product:brand" content="{{ product.vendor }}">
+  {%- endif -%}
+
+{%- elsif template contains 'collection' -%}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ collection.title }}">
+  <meta property="og:description" content="{{ collection.description | strip_html | truncate: 300 }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {%- if collection.image -%}
+    <meta property="og:image" content="https:{{ collection.image | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ collection.image | image_url: width: 1200 }}">
+  {%- endif -%}
+
+{%- elsif template contains 'article' -%}
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ article.title }}">
+  <meta property="og:description" content="{{ article.excerpt_or_content | strip_html | truncate: 300 }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {%- if article.image -%}
+    <meta property="og:image" content="https:{{ article.image | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ article.image | image_url: width: 1200 }}">
+  {%- endif -%}
+  {%- if article.author -%}
+    <meta property="article:author" content="{{ article.author }}">
+  {%- endif -%}
+  {%- if article.published_at -%}
+    <meta property="article:published_time" content="{{ article.published_at | date_to_xmlschema }}">
+  {%- endif -%}
+
+{%- else -%}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ og_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {%- if section.settings.social_image != blank -%}
+    <meta property="og:image" content="https:{{ section.settings.social_image | image_url: width: 1200 }}">
+    <meta property="og:image:secure_url" content="https:{{ section.settings.social_image | image_url: width: 1200 }}">
+  {%- else -%}
+    {%- if shop.brand.logo -%}
+      <meta property="og:image" content="https:{{ shop.brand.logo | image_url: width: 1200 }}">
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:locale" content="{{ request.locale.iso_code }}">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title }}">
+<meta name="twitter:description" content="{{ og_description }}">
+
+<!-- Google / Search Engine Tags -->
+<meta itemprop="name" content="{{ og_title }}">
+<meta itemprop="description" content="{{ og_description }}">
+{%- if template contains 'product' and product.featured_media -%}
+  <meta itemprop="image" content="https:{{ product.featured_media | image_url: width: 1200 }}">
+{%- endif -%}
+
+<!-- Structured Data for Organization -->
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Organization",
+  "name": "{{ shop.name }}",
+  "url": "{{ shop.url }}",
+  "logo": "{{ shop.brand.logo | image_url: width: 512 }}"
+}
+</script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+{%- if template contains 'product' -%}
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org/",
+  "@type": "Product",
+  "name": "{{ product.title }}",
+  "url": "{{ shop.url }}{{ product.url }}",
+  {%- if product.featured_media -%}
+  "image": [
+    "https:{{ product.featured_media | image_url: width: 1024 }}"
+  ],
+  {%- endif -%}
+  "description": "{{ product.description | strip_html | escape }}",
+  {%- if current_variant.sku != blank -%}
+  "sku": "{{ current_variant.sku }}",
+  {%- endif -%}
+  "brand": {
+    "@type": "Brand",
+    "name": "{{ product.vendor }}"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "{{ shop.url }}{{ product.url }}",
+    "priceCurrency": "{{ shop.currency }}",
+    "price": "{{ current_variant.price | divided_by: 100.0 }}",
+    "priceValidUntil": "{{ 'now' | date: '%Y-12-31' }}",
+    {%- if current_variant.available -%}
+    "availability": "http://schema.org/InStock",
+    {%- else -%}
+    "availability": "http://schema.org/OutOfStock",
+    {%- endif -%}
+    "seller": {
+      "@type": "Organization",
+      "name": "{{ shop.name }}"
+    }
+  }
+}
+</script>
+{%- endif -%}
+
+{%- if template contains 'article' -%}
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{ article.title }}",
+  "datePublished": "{{ article.published_at | date_to_xmlschema }}",
+  "dateModified": "{{ article.updated_at | date_to_xmlschema }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ article.author }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ shop.name }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ shop.brand.logo | image_url: width: 512 }}"
+    }
+  },
+  "description": "{{ article.excerpt_or_content | strip_html | escape }}",
+  {%- if article.image -%}
+  "image": {
+    "@type": "ImageObject",
+    "url": "https:{{ article.image | image_url: width: 1024 }}",
+    "width": 1024,
+    "height": 512
+  }
+  {%- endif -%}
+}
+</script>
+{%- endif -%}
+
+{%- if template contains 'collection' -%}
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ collection.title }}",
+  "description": "{{ collection.description | strip_html | escape }}",
+  "url": "{{ shop.url }}{{ collection.url }}"
+}
+</script>
+{%- endif -%}

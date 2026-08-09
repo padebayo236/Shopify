@@ -1,0 +1,198 @@
+{%- style -%}
+  .featured-products {
+    padding: var(--spacing-xl) 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .section-header__subtitle {
+    font-size: 14px;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .section-header__title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .section-header__text {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #666;
+  }
+
+  .featured-products__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  @media (max-width: 1200px) {
+    .featured-products__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .featured-products__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .featured-products__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{%- endstyle -%}
+
+<section class="featured-products">
+  <div class="container">
+    {% if section.settings.section_title != blank or section.settings.section_subtitle != blank %}
+      <div class="section-header">
+        {% if section.settings.section_subtitle != blank %}
+          <p class="section-header__subtitle">{{ section.settings.section_subtitle }}</p>
+        {% endif %}
+        {% if section.settings.section_title != blank %}
+          <h2 class="section-header__title">{{ section.settings.section_title }}</h2>
+        {% endif %}
+        {% if section.settings.section_description != blank %}
+          <p class="section-header__text">{{ section.settings.section_description }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="featured-products__grid">
+      {% assign products_to_show = section.settings.products_count %}
+      
+      {% case section.settings.products_source %}
+        {% when 'collection' %}
+          {% if section.settings.collection != blank %}
+            {% assign collection = section.settings.collection %}
+            {% for product in collection.products limit: products_to_show %}
+              {% render 'product-card', product: product %}
+            {% endfor %}
+          {% endif %}
+        
+        {% when 'manual' %}
+          {% for block in section.blocks %}
+            {% if block.type == 'product' and block.settings.product != blank %}
+              {% render 'product-card', product: block.settings.product %}
+            {% endif %}
+          {% endfor %}
+        
+        {% when 'all' %}
+          {% for product in collections.all.products limit: products_to_show %}
+            {% render 'product-card', product: product %}
+          {% endfor %}
+      {% endcase %}
+    </div>
+
+    {% if section.settings.show_view_all and section.settings.view_all_link != blank %}
+      <div class="text-center" style="margin-top: 40px;">
+        <a href="{{ section.settings.view_all_link }}" class="btn btn-secondary">
+          {{ section.settings.view_all_label | default: 'View All Products' }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Subtitle",
+      "default": "Shop Now"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Title",
+      "default": "Featured Products"
+    },
+    {
+      "type": "textarea",
+      "id": "section_description",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "products_source",
+      "label": "Product Source",
+      "options": [
+        { "value": "collection", "label": "Collection" },
+        { "value": "manual", "label": "Manual Selection" },
+        { "value": "all", "label": "All Products" }
+      ],
+      "default": "collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Number of Products"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All Button",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View All Button Label",
+      "default": "View All Products"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products",
+      "settings": {
+        "products_source": "collection"
+      }
+    }
+  ]
+}
+{% endschema %}

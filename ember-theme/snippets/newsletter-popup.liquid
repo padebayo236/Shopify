@@ -1,0 +1,263 @@
+<div class="newsletter-popup" id="newsletter-popup">
+  <div class="newsletter-popup__content">
+    <button class="newsletter-popup__close" aria-label="Close popup">
+      <i class="fas fa-times"></i>
+    </button>
+    
+    {% if section.settings.popup_image != blank %}
+      <div class="newsletter-popup__image">
+        <img src="{{ section.settings.popup_image | image_url: width: 600 }}" alt="">
+      </div>
+    {% endif %}
+    
+    <div class="newsletter-popup__text">
+      {% if section.settings.popup_heading != blank %}
+        <h2 class="newsletter-popup__heading">{{ section.settings.popup_heading }}</h2>
+      {% endif %}
+      
+      {% if section.settings.popup_subheading != blank %}
+        <p class="newsletter-popup__subheading">{{ section.settings.popup_subheading }}</p>
+      {% endif %}
+      
+      {% if section.settings.popup_discount != blank %}
+        <div class="newsletter-popup__discount">
+          <span class="newsletter-popup__discount-code">{{ section.settings.popup_discount }}</span>
+          <p>Use this code at checkout</p>
+        </div>
+      {% endif %}
+      
+      <form class="newsletter-popup__form" action="{{ routes.newsletter_subscribe_url }}" method="post">
+        <input type="email" name="contact[email]" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-primary">Subscribe Now</button>
+      </form>
+      
+      <label class="newsletter-popup__checkbox">
+        <input type="checkbox" checked>
+        Don't show this again
+      </label>
+    </div>
+  </div>
+</div>
+
+<style>
+  .newsletter-popup__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 800px;
+    overflow: hidden;
+  }
+
+  .newsletter-popup__image {
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+  }
+
+  .newsletter-popup__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .newsletter-popup__text {
+    padding: 50px;
+    text-align: center;
+  }
+
+  .newsletter-popup__heading {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+  }
+
+  .newsletter-popup__subheading {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+  }
+
+  .newsletter-popup__discount {
+    background-color: var(--color-secondary);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+  }
+
+  .newsletter-popup__discount-code {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-accent);
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+  }
+
+  .newsletter-popup__discount p {
+    font-size: 12px;
+    color: #999;
+    margin: 0;
+  }
+
+  .newsletter-popup__form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .newsletter-popup__form input {
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .newsletter-popup__form input:focus {
+    border-color: var(--color-accent);
+  }
+
+  .newsletter-popup__form button {
+    width: 100%;
+  }
+
+  .newsletter-popup__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #999;
+    cursor: pointer;
+  }
+
+  .newsletter-popup__checkbox input {
+    width: auto;
+  }
+
+  @media (max-width: 768px) {
+    .newsletter-popup__content {
+      grid-template-columns: 1fr;
+    }
+
+    .newsletter-popup__image {
+      min-height: 200px;
+    }
+
+    .newsletter-popup__text {
+      padding: 30px 20px;
+    }
+
+    .newsletter-popup__heading {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<script>
+  class NewsletterPopup {
+    constructor() {
+      this.popup = document.getElementById('newsletter-popup');
+      this.closeBtn = document.querySelector('.newsletter-popup__close');
+      this.checkbox = document.querySelector('.newsletter-popup__checkbox input');
+      this.storageKey = 'ember_newsletter_popup_dismissed';
+      this.delay = {{ section.settings.popup_delay }} * 1000;
+      
+      this.init();
+    }
+
+    init() {
+      const dismissed = localStorage.getItem(this.storageKey);
+      
+      if (!dismissed && this.popup) {
+        setTimeout(() => {
+          this.show();
+        }, this.delay);
+      }
+
+      this.bindEvents();
+    }
+
+    bindEvents() {
+      if (this.closeBtn) {
+        this.closeBtn.addEventListener('click', () => this.hide());
+      }
+
+      if (this.checkbox) {
+        this.checkbox.addEventListener('change', (e) => {
+          if (e.target.checked) {
+            localStorage.setItem(this.storageKey, 'true');
+          }
+        });
+      }
+
+      // Close on ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.popup.classList.contains('open')) {
+          this.hide();
+        }
+      });
+    }
+
+    show() {
+      this.popup.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    hide() {
+      this.popup.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    new NewsletterPopup();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Newsletter Popup",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "popup_image",
+      "label": "Popup Image"
+    },
+    {
+      "type": "text",
+      "id": "popup_heading",
+      "label": "Heading",
+      "default": "Join Our Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "popup_subheading",
+      "label": "Subheading",
+      "default": "Subscribe to get special offers, free giveaways, and exclusive deals."
+    },
+    {
+      "type": "text",
+      "id": "popup_discount",
+      "label": "Discount Code",
+      "default": "WELCOME10"
+    },
+    {
+      "type": "range",
+      "id": "popup_delay",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 5,
+      "label": "Popup Delay",
+      "unit": "s"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Popup"
+    }
+  ]
+}
+{% endschema %}

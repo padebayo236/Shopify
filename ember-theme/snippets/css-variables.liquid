@@ -1,0 +1,92 @@
+{%- comment -%}
+  CSS Variables Snippet for Theme Settings
+{%- endcomment -%}
+
+<style>
+  :root {
+    /* Colors from Theme Settings */
+    --color-primary: {{ settings.color_primary }};
+    --color-secondary: {{ settings.color_secondary }};
+    --color-accent: {{ settings.color_accent }};
+    --color-text: {{ settings.color_text }};
+    --color-background: {{ settings.color_background }};
+    
+    /* Typography from Theme Settings */
+    --font-heading-family: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+    --font-body-family: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+    
+    --font-heading-weight: {{ settings.font_heading.weight }};
+    --font-body-weight: {{ settings.font_body.weight }};
+    
+    /* Additional CSS Variables */
+    --color-success: #4CAF50;
+    --color-error: #e74c3c;
+    --color-warning: #f39c12;
+    --color-info: #3498db;
+    
+    --color-white: #ffffff;
+    --color-black: #000000;
+    
+    --border-color-light: #f0f0f0;
+    --border-color-medium: #ddd;
+    --border-color-dark: #bbb;
+    
+    --text-muted: #666666;
+    --text-light: #999999;
+    
+    --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --shadow-xl: 0 12px 48px rgba(0,0,0,0.16);
+    
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+    
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-5: 1.25rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-10: 2.5rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+    --spacing-20: 5rem;
+    --spacing-24: 6rem;
+    
+    --transition-fast: 150ms ease;
+    --transition-base: 300ms ease;
+    --transition-slow: 500ms ease;
+    --transition-smooth: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+    --z-toast: 800;
+    
+    --container-max-width: 1400px;
+    --header-height: 80px;
+    --header-height-mobile: 60px;
+  }
+  
+  /* Apply Fonts */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight, 600);
+  }
+  
+  body, p, a, span, div {
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight, 400);
+  }
+</style>

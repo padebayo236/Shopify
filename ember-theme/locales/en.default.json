@@ -1,0 +1,68 @@
+{
+  "general": {
+    "accessibility_skip_to_text": "Skip to content",
+    "accessibility_close": "Close",
+    "accessibility_loading": "Loading...",
+    "accessibility_expand": "Expand",
+    "accessibility_collapse": "Collapse"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "continue_shopping": "Continue Shopping",
+    "checkout": "Check Out",
+    "subtotal": "Subtotal",
+    "shipping_note": "Shipping & taxes calculated at checkout",
+    "remove": "Remove",
+    "quantity": "Quantity"
+  },
+  "products": {
+    "quick_view": "Quick View",
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "sale": "Sale",
+    "new": "New",
+    "view_details": "View Details",
+    "from_price": "From"
+  },
+  "navigation": {
+    "menu": "Menu",
+    "close": "Close",
+    "search": "Search",
+    "search_placeholder": "Search our store..."
+  },
+  "newsletter": {
+    "title": "Join Our Newsletter",
+    "subtitle": "Subscribe to get special offers, free giveaways, and exclusive deals.",
+    "email_placeholder": "Enter your email address",
+    "subscribe": "Subscribe",
+    "success": "Thank you for subscribing!",
+    "error": "Please enter a valid email address"
+  },
+  "customer": {
+    "login": "Login",
+    "logout": "Logout",
+    "account": "Account",
+    "register": "Create Account"
+  },
+  "blog": {
+    "read_more": "Read More",
+    "by": "By",
+    "on": "On",
+    "comments": "Comments",
+    "older_post": "Older Post",
+    "newer_post": "Newer Post"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page"
+  },
+  "social": {
+    "share": "Share",
+    "facebook": "Facebook",
+    "twitter": "Twitter",
+    "pinterest": "Pinterest",
+    "instagram": "Instagram"
+  }
+}
